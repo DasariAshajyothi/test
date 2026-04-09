@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MR AI Assistant</title>
+<link rel="stylesheet" href="ui_style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">MR AI Assistant</h1>
+
+<div onclick="toggleChat()" style="position:fixed;bottom:20px;right:20px;cursor:pointer;">🤖</div>
+
+<div id="chatWin" style="display:none;position:fixed;bottom:70px;right:20px;width:300px;height:400px;background:white;">
+<div style="background:#1677ff;color:white;padding:10px;">
+MR AI <span onclick="toggleChat()" style="float:right;cursor:pointer;">X</span>
+</div>
+
+<div id="chatBox" style="height:300px;overflow:auto;"></div>
+
+<input id="userInput" style="width:70%">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<script src="ui_script.js"></script>
+</body>
+</html>

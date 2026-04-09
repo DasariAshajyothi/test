@@ -1,0 +1,85 @@
+// ============================
+// ELEMENT REFERENCES
+// ============================
+
+const chatWindow = document.getElementById("chatWindow");
+const botTrigger = document.getElementById("botTrigger");
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+
+
+// ============================
+// TOGGLE CHAT WINDOW
+// ============================
+
+function toggleChat() {
+
+    chatWindow.classList.toggle("active");
+
+    if (chatWindow.classList.contains("active")) {
+        botTrigger.style.display = "none";
+        input.focus();
+    } else {
+        botTrigger.style.display = "flex";
+    }
+}
+
+
+// ============================
+// ENTER KEY SUPPORT
+// ============================
+
+input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+
+// ============================
+// SEND BUTTON CLICK
+// ============================
+
+sendBtn.onclick = sendMessage;
+
+
+// ============================
+// SEND MESSAGE FUNCTION
+// ============================
+
+function sendMessage() {
+
+    let msg = input.value.trim();
+
+    if (msg === "") return;
+
+    // Add user message
+    addMessage(msg, "user");
+
+    // Clear input
+    input.value = "";
+
+    // Fake AI response (replace with backend later)
+    setTimeout(() => {
+        addMessage("Hello! I am your AI assistant 🤖", "bot");
+    }, 500);
+}
+
+
+// ============================
+// ADD MESSAGE TO CHAT
+// ============================
+
+function addMessage(text, type) {
+
+    let div = document.createElement("div");
+    div.className = type;
+    div.innerText = text;
+
+    chatBox.appendChild(div);
+
+    // Auto scroll
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
